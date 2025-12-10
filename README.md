@@ -1,0 +1,1 @@
+This project is about a "Rock, paper, scissors" game, but it's only the JavaScript part, so it looks like nothing. Maybe afterwards I will update it to link the HTML together with the JavaScript, perhaps add proper text, better interactivity and even some CSS code. But for the time being it's only the JS file.
