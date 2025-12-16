@@ -55,20 +55,48 @@ function playRound(humanChoice, computerChoice) {
     resultsDiv.appendChild(textDisplay);
 }
 
+function displayScore() {
+    pointsDiv.textContent = "";
+    
+    humanScoreLabel.textContent = "Your points: ";
+    computerScoreLabel.textContent = "Computer's points: ";
+    humanScoreSpan.textContent = `${humanScore}`;
+    computerScoreSpan.textContent = `${computerScore}`;
+    
+    humanScoreLabel.appendChild(humanScoreSpan);
+    pointsDiv.appendChild(humanScoreLabel);
+    computerScoreLabel.appendChild(computerScoreSpan);
+    pointsDiv.appendChild(computerScoreLabel);
+
+    scoreDiv.appendChild(pointsDiv);
+}
+
 const rockButton = document.querySelector("#rock");
 const paperButton = document.querySelector("#paper");
 const scissorsButton = document.querySelector("#scissors");
+
+const pointsDiv = document.querySelector("#points");
+const humanScoreLabel = document.querySelector("#human-score");
+const computerScoreLabel = document.querySelector("#computer-score");
+const humanScoreSpan = document.querySelector("#human-score-span");
+const computerScoreSpan = document.querySelector("#computer-score-span");
 
 const resultsDiv = document.querySelector("#results");
 
 rockButton.addEventListener("click", () => {
     playRound("rock", getComputerChoice());
+
+    displayScore();
 });
 
 paperButton.addEventListener("click", () => {
     playRound("paper", getComputerChoice());
+
+    displayScore();
 });
 
 scissorsButton.addEventListener("click", () => {
     playRound("scissors", getComputerChoice());
+
+    displayScore();
 });
