@@ -17,50 +17,32 @@ function getHumanChoice() {
    return prompt("Choose 'rock', 'paper' or 'scissors':");
 }
 
+function playRound(humanChoice, computerChoice) {
 
-function playGame() {
+    humanChoice = humanChoice.toLowerCase();
+    computerChoice = computerChoice.toLowerCase();
 
-    let humanScore = 0;
-    let computerScore = 0;
+    let tie = humanChoice === computerChoice;
+    let win = (humanChoice === "rock" && computerChoice === "scissors")
+    || (humanChoice === "paper" && computerChoice === "rock")
+    || (humanChoice === "scissors" && computerChoice === "paper");
+    let loss = (humanChoice === "paper" && computerChoice === "scissors")
+    || (humanChoice === "scissors" && computerChoice === "rock")
+    || (humanChoice === "rock" && computerChoice === "paper");
 
-    function playRound(humanChoice, computerChoice) {
-
-        humanChoice = humanChoice.toLowerCase();
-        computerChoice = computerChoice.toLowerCase();
-
-        let tie = humanChoice === computerChoice;
-        let win = (humanChoice === "rock" && computerChoice === "scissors")
-        || (humanChoice === "paper" && computerChoice === "rock")
-        || (humanChoice === "scissors" && computerChoice === "paper");
-        let loss = (humanChoice === "paper" && computerChoice === "scissors")
-        || (humanChoice === "scissors" && computerChoice === "rock")
-        || (humanChoice === "rock" && computerChoice === "paper");
-
-        if (win) {
-            alert(`You win! ${capitalizar(humanChoice)} beats ${computerChoice}.`);
-            humanScore++;
-        } else if (loss) {
-            alert(`You lose! ${capitalizar(computerChoice)} beats ${humanChoice}.`);
-            computerScore++;
-        } else {
-            alert("It's a tie!");
-        }
-    }
-
-    for(let i=0; i < 5; i++) {
-        let userInput = getHumanChoice();
-        let computerInput = getComputerChoice();
-
-        playRound(userInput, computerInput);
-    }
-
-    if (humanScore > computerScore) {
-        alert("Game finished. YOU WON!");
-    } else if (humanScore < computerScore) {
-        alert("Game finished. YOU LOSE!");
+    if (win) {
+        alert(`You win! ${capitalizar(humanChoice)} beats ${computerChoice}.`);
+        humanScore++;
+    } else if (loss) {
+        alert(`You lose! ${capitalizar(computerChoice)} beats ${humanChoice}.`);
+        computerScore++;
     } else {
-        alert("Game finished. IT'S A TIE!");
+        alert("It's a tie!");
     }
 }
 
-playGame();
+const rockButton = document.querySelector("#rock");
+const paperButton = document.querySelector("#paper");
+const scissorsButton = document.querySelector("#scissors");
+
+const resultsDiv = document.querySelector("#results");
