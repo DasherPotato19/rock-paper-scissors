@@ -1,3 +1,6 @@
+let humanScore = 0;
+let computerScore = 0;
+
 function capitalizar(string) {
     return string[0].toUpperCase() + string.slice(1);
 }
@@ -13,16 +16,11 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-   return prompt("Choose 'rock', 'paper' or 'scissors':");
-}
-
 function playRound(humanChoice, computerChoice) {
 
     humanChoice = humanChoice.toLowerCase();
     computerChoice = computerChoice.toLowerCase();
 
-    let tie = humanChoice === computerChoice;
     let win = (humanChoice === "rock" && computerChoice === "scissors")
     || (humanChoice === "paper" && computerChoice === "rock")
     || (humanChoice === "scissors" && computerChoice === "paper");
@@ -30,15 +28,31 @@ function playRound(humanChoice, computerChoice) {
     || (humanChoice === "scissors" && computerChoice === "rock")
     || (humanChoice === "rock" && computerChoice === "paper");
 
+    // Creates an element to display the results
+    let textDisplay = document.createElement("p");
+
+    textDisplay.style.fontWeight = "bold";
+    textDisplay.style.width = "215px";
+    textDisplay.style.color = "white";
+
+
     if (win) {
-        alert(`You win! ${capitalizar(humanChoice)} beats ${computerChoice}.`);
+        textDisplay.textContent = `You win! ${capitalizar(humanChoice)} beats ${computerChoice}.`;
         humanScore++;
+
+        textDisplay.style.backgroundColor = "green";
     } else if (loss) {
-        alert(`You lose! ${capitalizar(computerChoice)} beats ${humanChoice}.`);
+        textDisplay.textContent = `You lose! ${capitalizar(computerChoice)} beats ${humanChoice}.`;
         computerScore++;
+
+        textDisplay.style.backgroundColor = "red";
     } else {
-        alert("It's a tie!");
+        textDisplay.textContent = "It's a tie!";
+
+        textDisplay.style.backgroundColor = "gray";
     }
+
+    resultsDiv.appendChild(textDisplay);
 }
 
 const rockButton = document.querySelector("#rock");
@@ -46,3 +60,15 @@ const paperButton = document.querySelector("#paper");
 const scissorsButton = document.querySelector("#scissors");
 
 const resultsDiv = document.querySelector("#results");
+
+rockButton.addEventListener("click", () => {
+    playRound("rock", getComputerChoice());
+});
+
+paperButton.addEventListener("click", () => {
+    playRound("paper", getComputerChoice());
+});
+
+scissorsButton.addEventListener("click", () => {
+    playRound("scissors", getComputerChoice());
+});
